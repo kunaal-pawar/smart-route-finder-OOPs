@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Route Finder - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">🚗 Smart Route Finder</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="history.html" class="nav-link">Saved Routes</a>
+        </div>
+    </nav>
+
+    <main class="home-container">
+        <div class="hero-text">
+            <h1>Find the best route for your journey</h1>
+            <p>Calculate distance, time, and precise fuel costs in seconds.</p>
+        </div>
+
+        <div class="card search-card">
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="source">Source Location</label>
+                    <input type="text" id="source" name="source" placeholder="e.g., Times Square, NY" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label for="destination">Destination Location</label>
+                    <input type="text" id="destination" name="destination" placeholder="e.g., Central Park, NY" class="input-field" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle Type</label>
+                        <select id="vehicleType" name="vehicleType" class="input-field">
+                            <option value="car">🚗 Car</option>
+                            <option value="bike">🏍️ Bike</option>
+                            <option value="truck">🚚 Truck</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fuelType">Fuel Type</label>
+                        <select id="fuelType" name="fuelType" class="input-field">
+                            <option value="Petrol">⛽ Petrol</option>
+                            <option value="Diesel">⛽ Diesel</option>
+                            <option value="CNG">⛽ CNG</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customMileage">Custom Mileage (km/unit)</label>
+                    <input type="number" id="customMileage" name="customMileage" placeholder="Optional" class="input-field" min="1" max="100">
+                </div>
+
+                <div class="form-group checkbox">
+                    <label for="enableFuel">
+                        <input type="checkbox" id="enableFuel" name="enableFuel" checked>
+                        <span>Calculate Fuel Cost</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">🔍 Find Routes</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const params = new URLSearchParams();
+            for (const [key, value] of formData.entries()) {
+                params.append(key, value);
+            }
+            // Checkbox might not be in formData if unchecked
+            if (!this.enableFuel.checked) {
+                params.append('enableFuel', 'off');
+            } else {
+                params.append('enableFuel', 'on'); // explicitly add it
+            }
+            
+            window.location.href = 'results.html?' + params.toString();
+        });
+    </script>
+</body>
+</html>

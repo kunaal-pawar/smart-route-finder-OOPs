@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Route Finder - History</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">🚗 Smart Route Finder</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">New Search</a>
+            <a href="history.html" class="nav-link active">Saved Routes</a>
+        </div>
+    </nav>
+
+    <main class="history-container">
+        <div class="history-header">
+            <h2>📜 Saved Route History</h2>
+            <button id="clearSavedBtn" class="btn btn-danger">🗑️ Clear All History</button>
+        </div>
+
+        <div id="savedRoutesList">
+            <!-- Saved routes populated here via JS -->
+        </div>
+    </main>
+
+    <script src="classes.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
